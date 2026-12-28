@@ -43,7 +43,6 @@ import fr.paris.lutece.portal.service.message.AdminMessage;
 import fr.paris.lutece.portal.service.message.AdminMessageService;
 import fr.paris.lutece.portal.service.security.SecurityTokenService;
 import fr.paris.lutece.portal.service.i18n.I18nService;
-import fr.paris.lutece.portal.service.util.AppLogService;
 import fr.paris.lutece.portal.service.template.AppTemplateService;
 import fr.paris.lutece.portal.web.constants.Messages;
 import fr.paris.lutece.portal.web.portlet.PortletJspBean;
@@ -54,6 +53,8 @@ import java.util.HashMap;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Named;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import jakarta.servlet.http.HttpServletRequest;
 
@@ -65,6 +66,7 @@ import jakarta.servlet.http.HttpServletRequest;
 @Named
 public class ChildPagesPortletJspBean extends PortletJspBean
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     private static final String MESSAGE_PORTLET_TYPE_NOT_FOUND = "childpages.message.portletTypeNotFound";
     private static final String MESSAGE_PORTLET_NOT_FOUND = "childpages.message.portletNotFound";
     private static final String MESSAGE_INVALID_TOKEN = "childpages.message.invalidToken";
@@ -300,7 +302,7 @@ public class ChildPagesPortletJspBean extends PortletJspBean
         }
         catch( NullPointerException e )
         {
-            AppLogService.info( "Unknown portlet {}", strIdPortlet );
+            LOGGER.debug( "The portlet of the request does not exist" );
             return null;
         }
 
